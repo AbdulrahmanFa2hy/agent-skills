@@ -1,14 +1,14 @@
-# Agent Skills — Brand, Identity, UX Copy & SEO/GEO Systems
+# Agent Skills — Brand, Identity, UX Copy, SEO/GEO & Code Review
 
 A curated collection of reusable, multi-agent **Agent Skills** built for **Global + Bilingual Arabic/English (MENA)** software products, startups, and SaaS teams.
 
-Compatible with **Claude Code**, **Antigravity**, **Codex**, **Cursor**, **Windsurf**, **GitHub Copilot**, and any tool supporting the open [Agent Skills](https://agentskills.io) standard (`skills/<skill-name>/SKILL.md`).
+The standalone skills work with **Claude Code**, **Antigravity**, **Codex**, **Cursor**, **Windsurf**, **GitHub Copilot**, and any tool supporting the open [Agent Skills](https://agentskills.io) standard (`skills/<skill-name>/SKILL.md`).
 
 ---
 
 ## Quick Install (Pick All or Only What You Need)
 
-Install **all 4 skills** into any project (interactive picker included):
+Choose from **8 skills** with the interactive picker. The [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or newer.
 
 ```bash
 npx skills add AbdulrahmanFa2hy/agent-skills
@@ -40,6 +40,28 @@ npx skills add AbdulrahmanFa2hy/agent-skills --skill brand-naming --skill logo-i
 
 ---
 
+## Codebase review in T3 Code
+
+Install all four skills together for your user account. Select the agents you use for the parent and child threads.
+
+```bash
+npx skills add AbdulrahmanFa2hy/agent-skills -g --skill review-codebase fix-codebase verify-codebase codebase-orchestrator
+```
+
+Use the first three skills independently, or let `codebase-orchestrator` coordinate them in a T3 Code chat. The coordinator requires Node.js 18+, T3 cross-provider delegation, and access to the selected models. Start with a dry run in the project you want to review.
+
+```text
+$codebase-orchestrator dry-run
+$codebase-orchestrator
+$codebase-orchestrator review=neon reviewAccount=Work fix=neon fixAccount=Personal rounds=4
+$codebase-orchestrator status
+$codebase-orchestrator resume
+```
+
+Replace `Work` and `Personal` with your provider instance names. The defaults are GPT-6.3 Astra for review and verification and Gemini Neon for repairs. Verification follows the review selection unless you set `verify`. A round starts with a repair attempt and includes independent verification. The default limit is 3 rounds, configurable from 1 to 6.
+
+Only the repair stage edits source and tests. Run on a backed-up working copy. Current reports live in `.code-review/` and snapshots in `.code-review/runs/`. Keep these local because they may contain project details.
+
 ## Included Skills
 
 | Skill | Architecture | What It Does | Bundled Scripts |
@@ -48,12 +70,16 @@ npx skills add AbdulrahmanFa2hy/agent-skills --skill brand-naming --skill logo-i
 | **[`logo-identity`](./skills/logo-identity/SKILL.md)** | 5 isolated specialists (`brand-strategist` → `creative-director` → `logo-designer` → `art-director-critic` → `production-and-type`) | Competitor visual cliché audit, monochrome-first symbol design (Nano Banana / Parametric SVG), pixel stress-testing (`16×16` to squint-blur), SVG vectorization, WCAG tokens, AR/EN typography lockups, and interactive `brand_kit.html`. | `scripts/stress_test.py`<br>`scripts/vectorize.py`<br>`scripts/build_brand_kit.mjs` |
 | **[`ux-copywriter`](./skills/ux-copywriter/SKILL.md)** | Inline + dedicated `ux-copywriter` subagent escalation | Bilingual Arabic (`فصحى معاصرة دافئة`) + English UI microcopy, loading/progressive states, error recovery, consent/destructive flows, surface character budgets, zero-dependency typed i18n patterns, and PR Copy Audits. | — |
 | **[`seo-geo-engine`](./skills/seo-geo-engine/SKILL.md)** | 5 isolated specialists (`geo-researcher` → `geo-architect` → `geo-sme-writer` → `geo-tech-optimizer` → `geo-red-team-critic`) | Evidence-backed BOFU SEO & AI-search visibility (GEO) for Arabic & English markets, anti-slop gates, BLUF 40–60w passages, JSON-LD `@graph` validation (zero loose `@id` ends), 4-Pass GEO Audits, and Noise Floor measurement. | `scripts/audit-geo-html.mjs` |
+| **[`review-codebase`](./skills/review-codebase/SKILL.md)** | Reviewer | Reviews existing project files without a PR and records evidence, coverage and a repair plan. | — |
+| **[`fix-codebase`](./skills/fix-codebase/SKILL.md)** | Implementer | Repairs confirmed issues in batches and records test results. | — |
+| **[`verify-codebase`](./skills/verify-codebase/SKILL.md)** | Independent verifier | Checks repairs against the original behavior and reopens failed fixes. | — |
+| **[`codebase-orchestrator`](./skills/codebase-orchestrator/SKILL.md)** | T3 Code coordinator | Delegates the three stages, enforces the round limit and saves checkpoints. | [`scripts/ledger.cjs`](./skills/codebase-orchestrator/scripts/ledger.cjs) |
 
 ---
 
 ## Prerequisites & Optional Tools
 
-All skills work immediately for Markdown workflows and agent orchestration. Optional local runtimes unlock bundled helper scripts:
+The T3 Code coordinator requires Node.js 18+ for its local ledger. Other bundled helpers use the following tools.
 
 - **Node.js 20+** — runs `screen-names.mjs`, `build_brand_kit.mjs`, and `audit-geo-html.mjs` (zero npm dependencies required).
 - **Python 3.10+ (`pillow`, `vtracer`)** — optional, used by `logo-identity` for multi-scale favicon stress sheets (`stress_test.py`) and raster-to-SVG tracing (`vectorize.py`).
@@ -80,6 +106,16 @@ agent-skills/
     │   ├── SKILL.md
     │   ├── references/
     │   └── scripts/
+    ├── codebase-orchestrator/
+    │   ├── SKILL.md
+    │   └── scripts/
+    │       └── ledger.cjs
+    ├── fix-codebase/
+    │   └── SKILL.md
+    ├── review-codebase/
+    │   └── SKILL.md
+    ├── verify-codebase/
+    │   └── SKILL.md
     └── ux-copywriter/
         ├── SKILL.md
         └── references/
