@@ -63,7 +63,21 @@ $codebase-orchestrator resume
 
 Replace `Work` and `Personal` with your provider instance names. The defaults are GPT-6.3 Astra for review and verification and Gemini Neon for repairs. Verification follows the review selection unless you set `verify`. A round starts with a repair attempt and includes independent verification. The default limit is 3 rounds, configurable from 1 to 6.
 
-Only the repair stage edits source and tests. Run on a backed-up working copy. Current reports live in `.code-review/` and snapshots in `.code-review/runs/`. Keep these local because they may contain project details.
+Only the repair stage edits source and tests. Run on a backed-up working copy. The skills write English reports and use your preferred language in chat.
+
+### Review records and recovery
+
+The four skills share a [record format](./skills/codebase-orchestrator/records.md). Use the installed helper from the project root. In the examples, replace `<ledger>` with the path to the installed `codebase-orchestrator/scripts/ledger.cjs`.
+
+```bash
+node "<ledger>" focus
+node "<ledger>" focus BUG-001
+node "<ledger>" handoff
+```
+
+`focus` shows pending work, related issues and the requested evidence. The coordinator compresses historical snapshots and stores identical content once. See [archive operations](./skills/codebase-orchestrator/archive.md) for legacy conversion, restoration and the exact Git allowlist.
+
+Reports stay local by default. For an authorized private project backup, the parent can save just `OVERVIEW.md`, `COVERAGE.md`, `FINDINGS.md`, `FIX-PLAN.md`, `VERIFICATION.md` and `HISTORY.md` inside `.code-review/` after a completed cycle. Review the staged content first. The `handoff` check does not stage, commit or push files. Keep the checkpoint, archives, locks and restored copies local. A fresh clone can read the reports and start a new local run. Never publish project reports to this public repository.
 
 ## Included Skills
 
@@ -121,8 +135,11 @@ agent-skills/
     │   └── scripts/
     ├── codebase-orchestrator/
     │   ├── SKILL.md
+    │   ├── records.md
+    │   ├── archive.md
     │   └── scripts/
-    │       └── ledger.cjs
+    │       ├── ledger.cjs
+    │       └── ledger.test.cjs
     ├── fix-codebase/
     │   └── SKILL.md
     ├── review-codebase/
