@@ -1,4 +1,4 @@
-# Agent Skills — Brand, Identity, UX Copy, SEO/GEO & Code Review
+# Agent Skills — Brand, Identity, UI, UX Copy, SEO/GEO & Code Review
 
 A curated collection of reusable, multi-agent **Agent Skills** built for **Global + Bilingual Arabic/English (MENA)** software products, startups, and SaaS teams.
 
@@ -8,7 +8,7 @@ The standalone skills work with **Claude Code**, **Antigravity**, **Codex**, **C
 
 ## Quick Install (Pick All or Only What You Need)
 
-Choose from **8 skills** with the interactive picker. The [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or newer.
+Choose from **9 skills** with the interactive picker. The [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or newer.
 
 ```bash
 npx skills add AbdulrahmanFa2hy/agent-skills
@@ -22,6 +22,9 @@ npx skills add AbdulrahmanFa2hy/agent-skills --skill brand-naming
 
 # Logo & Visual Identity (Strategist -> Creative Director -> Designer -> Critic -> Production)
 npx skills add AbdulrahmanFa2hy/agent-skills --skill logo-identity
+
+# Progressive disclosure for expressive, low-clutter interfaces
+npx skills add AbdulrahmanFa2hy/agent-skills --skill progressive-disclosure-ui
 
 # Bilingual Arabic + English UX Writing & Conversion Copywriting
 npx skills add AbdulrahmanFa2hy/agent-skills --skill ux-copywriter
@@ -68,6 +71,7 @@ Only the repair stage edits source and tests. Run on a backed-up working copy. C
 | :--- | :--- | :--- | :--- |
 | **[`brand-naming`](./skills/brand-naming/SKILL.md)** | 4 isolated specialists (`naming-strategist` → `creative-namer` → `brand-critic` → `availability-verifier`) | Competitive naming whitespace, Arabic/MENA & English divergent naming (backed by a **600+ real MENA brand corpus**), SMILE/SCRATCH/Abercrombie adversarial elimination, and passive domain/App Store/GitHub/npm/USPTO clearance. | `scripts/screen-names.mjs` |
 | **[`logo-identity`](./skills/logo-identity/SKILL.md)** | 5 isolated specialists (`brand-strategist` → `creative-director` → `logo-designer` → `art-director-critic` → `production-and-type`) | Competitor visual cliché audit, monochrome-first symbol design (Nano Banana / Parametric SVG), pixel stress-testing (`16×16` to squint-blur), SVG vectorization, WCAG tokens, AR/EN typography lockups, and interactive `brand_kit.html`. | `scripts/stress_test.py`<br>`scripts/vectorize.py`<br>`scripts/build_brand_kit.mjs` |
+| **[`progressive-disclosure-ui`](./skills/progressive-disclosure-ui/SKILL.md)** | Standalone | Design uncluttered flows with direct interactions, details on demand, expressive themes and RTL/LTR checks. | — |
 | **[`ux-copywriter`](./skills/ux-copywriter/SKILL.md)** | Inline + dedicated `ux-copywriter` subagent escalation | Bilingual Arabic (`فصحى معاصرة دافئة`) + English UI microcopy, loading/progressive states, error recovery, consent/destructive flows, surface character budgets, zero-dependency typed i18n patterns, and PR Copy Audits. | — |
 | **[`seo-geo-engine`](./skills/seo-geo-engine/SKILL.md)** | 5 isolated specialists (`geo-researcher` → `geo-architect` → `geo-sme-writer` → `geo-tech-optimizer` → `geo-red-team-critic`) | Evidence-backed BOFU SEO & AI-search visibility (GEO) for Arabic & English markets, anti-slop gates, BLUF 40–60w passages, JSON-LD `@graph` validation (zero loose `@id` ends), 4-Pass GEO Audits, and Noise Floor measurement. | `scripts/audit-geo-html.mjs` |
 | **[`review-codebase`](./skills/review-codebase/SKILL.md)** | Reviewer | Reviews existing project files without a PR and records evidence, coverage and a repair plan. | — |
@@ -124,6 +128,8 @@ agent-skills/
     ├── review-codebase/
     │   └── SKILL.md
     ├── verify-codebase/
+    │   └── SKILL.md
+    ├── progressive-disclosure-ui/
     │   └── SKILL.md
     └── ux-copywriter/
         ├── SKILL.md
