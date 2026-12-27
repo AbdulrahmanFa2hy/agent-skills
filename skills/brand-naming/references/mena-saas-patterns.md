@@ -1,6 +1,6 @@
 # MENA SaaS Naming Patterns — Corpus-Trained Reference (600+ Real Arab Tech Brands)
 
-> **Trained on**: 706 cataloged real brands (`docs/branding/_part1-mena-b2b-saas-corpus.md` [374 B2B SaaS/Fintech/AI/ERP] + `docs/branding/_part2-mena-media-edtech-consumer-corpus.md` [303 MENA Media/EdTech/Books/Podcasts/Consumer + 29 Global Audio/Language Benchmarks]).
+> **Trained on**: 706 cataloged real brands (~600+ unique MENA tech brands + 29 global benchmarks) — see [mena-brands-corpus-summary.md](./mena-brands-corpus-summary.md), [mena-b2b-saas-corpus.md](./mena-b2b-saas-corpus.md) [374 B2B SaaS/Fintech/AI/ERP], and [mena-consumer-media-edtech-corpus.md](./mena-consumer-media-edtech-corpus.md) [303 MENA Media/EdTech/Books/Podcasts/Consumer + 29 Global Benchmarks].
 
 Load this reference whenever naming a **MENA-first SaaS, Consumer App, Media/EdTech, or Bilingual Arab-Global product**.
 
@@ -12,7 +12,7 @@ Load this reference whenever naming a **MENA-first SaaS, Consumer App, Media/EdT
 2. **Length & Rhythm Center of Gravity**:
    - **58.8%** of MENA B2B SaaS winners are **≤ 6 Latin chars**; **85.0%** are **≤ 8 chars**.
    - **53.2%** are **2 syllables** (59.6% are 1–2 syllables; 29.1% are 3 syllables).
-   - **Sweet spot for `.com`-clean expressive/compound SaaS**: **5–8 Latin chars, 2–3 crisp syllables** (short enough for a mobile icon and Chrome HUD, distinct enough to clear `.com`, App Store, and USPTO!).
+   - **Sweet spot for `.com`-clean expressive/compound SaaS**: **5–8 Latin chars, 2–3 crisp syllables** (short enough for a mobile icon and compact UI header, distinct enough to clear `.com`, App Store, and USPTO!).
 3. **Zero Arabizi Digits**: Only 2% of the corpus uses `3`/`7`/`2`, and **0%** of modern GCC consumer/SaaS leaders do. Never use Arabizi digits.
 4. **MSA + Pan-Arab Colloquial Overlap Wins Every Country**: Words understood identically in Egypt, Saudi Arabia/GCC, Levant, and Maghreb (`Jahez`, `Fawry`, `Halan`, `Salla`, `Shahid`, `Wajeez`, `Nafham`, `Mafhum`) scale pan-MENA; single-country slang stays regional.
 5. **Safe Bilingual Consonant Core**: `ب ت د ر ز س ش ف ك ل م ن هـ و ي` (`b t d r z s sh f k l m n h w y`). Avoid putting unstable dialect/Latin consonants (`ج، ق، ث، ذ، ظ، ض، ع، ح، خ، غ`) in stressed or ambiguous positions unless one canonical Latin spelling dominates.

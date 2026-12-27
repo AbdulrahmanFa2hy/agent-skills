@@ -66,7 +66,7 @@ Only the repair stage edits source and tests. Run on a backed-up working copy. C
 
 | Skill | Architecture | What It Does | Bundled Scripts |
 | :--- | :--- | :--- | :--- |
-| **[`brand-naming`](./skills/brand-naming/SKILL.md)** | 4 isolated specialists (`naming-strategist` → `creative-namer` → `brand-critic` → `availability-verifier`) | Competitive naming whitespace, Arabic/MENA & English divergent naming, SMILE/SCRATCH/Abercrombie adversarial elimination, and passive domain/App Store/GitHub/npm/USPTO clearance. | `scripts/screen-names.mjs` |
+| **[`brand-naming`](./skills/brand-naming/SKILL.md)** | 4 isolated specialists (`naming-strategist` → `creative-namer` → `brand-critic` → `availability-verifier`) | Competitive naming whitespace, Arabic/MENA & English divergent naming (backed by a **600+ real MENA brand corpus**), SMILE/SCRATCH/Abercrombie adversarial elimination, and passive domain/App Store/GitHub/npm/USPTO clearance. | `scripts/screen-names.mjs` |
 | **[`logo-identity`](./skills/logo-identity/SKILL.md)** | 5 isolated specialists (`brand-strategist` → `creative-director` → `logo-designer` → `art-director-critic` → `production-and-type`) | Competitor visual cliché audit, monochrome-first symbol design (Nano Banana / Parametric SVG), pixel stress-testing (`16×16` to squint-blur), SVG vectorization, WCAG tokens, AR/EN typography lockups, and interactive `brand_kit.html`. | `scripts/stress_test.py`<br>`scripts/vectorize.py`<br>`scripts/build_brand_kit.mjs` |
 | **[`ux-copywriter`](./skills/ux-copywriter/SKILL.md)** | Inline + dedicated `ux-copywriter` subagent escalation | Bilingual Arabic (`فصحى معاصرة دافئة`) + English UI microcopy, loading/progressive states, error recovery, consent/destructive flows, surface character budgets, zero-dependency typed i18n patterns, and PR Copy Audits. | — |
 | **[`seo-geo-engine`](./skills/seo-geo-engine/SKILL.md)** | 5 isolated specialists (`geo-researcher` → `geo-architect` → `geo-sme-writer` → `geo-tech-optimizer` → `geo-red-team-critic`) | Evidence-backed BOFU SEO & AI-search visibility (GEO) for Arabic & English markets, anti-slop gates, BLUF 40–60w passages, JSON-LD `@graph` validation (zero loose `@id` ends), 4-Pass GEO Audits, and Noise Floor measurement. | `scripts/audit-geo-html.mjs` |
@@ -74,6 +74,15 @@ Only the repair stage edits source and tests. Run on a backed-up working copy. C
 | **[`fix-codebase`](./skills/fix-codebase/SKILL.md)** | Implementer | Repairs confirmed issues in batches and records test results. | — |
 | **[`verify-codebase`](./skills/verify-codebase/SKILL.md)** | Independent verifier | Checks repairs against the original behavior and reopens failed fixes. | — |
 | **[`codebase-orchestrator`](./skills/codebase-orchestrator/SKILL.md)** | T3 Code coordinator | Delegates the three stages, enforces the round limit and saves checkpoints. | [`scripts/ledger.cjs`](./skills/codebase-orchestrator/scripts/ledger.cjs) |
+
+### MENA & Arabic Brand Naming Reference Corpus (600+ Real Arab Tech Brands)
+
+Need inspiration when naming a new Arabic or bilingual app? Browse the curated corpus bundled inside `brand-naming`:
+
+- **Overview & Statistical Summary (AR)**: [`skills/brand-naming/references/mena-brands-corpus-summary.md`](./skills/brand-naming/references/mena-brands-corpus-summary.md)
+- **Part 1 — 374 MENA B2B SaaS, Fintech, AI, Cloud, ERP, Commerce & Logistics Brands**: [`skills/brand-naming/references/mena-b2b-saas-corpus.md`](./skills/brand-naming/references/mena-b2b-saas-corpus.md)
+- **Part 2 — 332 MENA Consumer, Media, EdTech, Books, Podcasts, Arabic AI & Global Benchmarks**: [`skills/brand-naming/references/mena-consumer-media-edtech-corpus.md`](./skills/brand-naming/references/mena-consumer-media-edtech-corpus.md)
+- **Quick Pattern Guide (EN)**: [`skills/brand-naming/references/mena-saas-patterns.md`](./skills/brand-naming/references/mena-saas-patterns.md)
 
 ---
 

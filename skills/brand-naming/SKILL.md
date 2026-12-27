@@ -133,6 +133,10 @@ Keep the primary reply tight, decisive, and scannable:
 - Core frameworks, SMILE & SCRATCH, Abercrombie Spectrum, Sound Symbolism, 100-pt Rubric, 10 Weakness Patterns, Audit Verdicts → [references/frameworks-and-rubric.md](./references/frameworks-and-rubric.md)
 - Arabic & Bilingual (AR + EN) naming rules, Transliteration Matrix, Cross-Dialect Safety Check → [references/arabic-bilingual-rules.md](./references/arabic-bilingual-rules.md)
 - **MENA SaaS Corpus Training Patterns (600+ real Arab SaaS & Media winners: winning Arabic *awzan*, expressive/compound/double-read molds, dialect flips)** → [references/mena-saas-patterns.md](./references/mena-saas-patterns.md)
+- **Full MENA & Arabic Brand Names Reference Corpus (706 cataloged / 600+ unique real Arab tech brands)**:
+  - Arabic Executive Summary & Index → [references/mena-brands-corpus-summary.md](./references/mena-brands-corpus-summary.md)
+  - Part 1 — 374 MENA B2B SaaS, Fintech, Cloud, AI, ERP, Commerce & Logistics Brands → [references/mena-b2b-saas-corpus.md](./references/mena-b2b-saas-corpus.md)
+  - Part 2 — 332 MENA Consumer, Media, EdTech, Publishing, Podcasts, Arabic AI & Global Benchmarks → [references/mena-consumer-media-edtech-corpus.md](./references/mena-consumer-media-edtech-corpus.md)
 - Strict AI Cliché Blacklist & Anti-Patterns → [references/blacklist-and-anti-patterns.md](./references/blacklist-and-anti-patterns.md)
 - System Prompts & Handoff Contracts for all 4 Specialist Subagents + Audit Mode → [references/specialist-agents.md](./references/specialist-agents.md)
 - Cross-Platform Passive Screening Script (DNS + RDAP + App Store + GitHub + npm + PyPI) → [scripts/screen-names.mjs](./scripts/screen-names.mjs)
